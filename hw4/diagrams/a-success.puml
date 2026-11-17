@@ -1,0 +1,19 @@
+@startuml
+hide footbox
+autonumber
+title А · Основной сценарий
+participant "Источник и приём" as I
+participant "PostgreSQL" as D
+participant "Оркестратор и адаптеры" as W
+participant "Внешние каналы" as P
+participant "API квитанций" as R
+participant "Приложение банка" as App
+I -> D: Из Kafka: сохранить уведомление и due_at
+D --> I: Commit → подтвердить Kafka offset
+W -> D: Захватить push-задачу и записать attempt_id
+W -> P: Отправить push по разрешённому контакту
+P --> W: Push принят провайдером
+App -> R: Клиентский ACK о доставке
+R -> D: Транзакция: записать ACK, закрыть резерв
+D --> R: DELIVERED
+@enduml

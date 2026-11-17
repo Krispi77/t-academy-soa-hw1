@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 628" width="1320" height="628" role="img" aria-labelledby="title desc">
+<title id="title">А · Failover</title><desc id="desc">Нет подтверждения push к дедлайну, доставку подтверждает SMS</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#40536b"/></marker></defs>
+<style>text{font-family:system-ui,-apple-system,Arial,sans-serif;fill:#14243c}.title{font-weight:750;font-size:25px}.sub{font-size:14px;fill:#50627b}.node{font-weight:700;font-size:14px}.tech{font-size:12px;fill:#305576}.edge{font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.boundary{font-size:13px;font-weight:700;letter-spacing:1px;fill:#315380}.legend{font-size:13px;fill:#46566a}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="28" y="39">А · Failover</text>
+<text class="sub" x="28" y="64">Нет подтверждения push к дедлайну, доставку подтверждает SMS</text>
+<line x1="110.0" x2="110.0" y1="118" y2="604" stroke="#9aaec2" stroke-dasharray="5 5"/>
+<rect x="11.0" y="83" width="198" height="35" rx="8" fill="#e9f1fa" stroke="#9aaec2"/>
+<text class="node" x="110.0" y="106" text-anchor="middle">Источник и приём</text>
+<line x1="330.0" x2="330.0" y1="118" y2="604" stroke="#9aaec2" stroke-dasharray="5 5"/>
+<rect x="231.0" y="83" width="198" height="35" rx="8" fill="#e9f1fa" stroke="#9aaec2"/>
+<text class="node" x="330.0" y="106" text-anchor="middle">PostgreSQL</text>
+<line x1="550.0" x2="550.0" y1="118" y2="604" stroke="#9aaec2" stroke-dasharray="5 5"/>
+<rect x="451.0" y="83" width="198" height="35" rx="8" fill="#e9f1fa" stroke="#9aaec2"/>
+<text class="node" x="550.0" y="106" text-anchor="middle">Оркестратор и адаптеры</text>
+<line x1="770.0" x2="770.0" y1="118" y2="604" stroke="#9aaec2" stroke-dasharray="5 5"/>
+<rect x="671.0" y="83" width="198" height="35" rx="8" fill="#e9f1fa" stroke="#9aaec2"/>
+<text class="node" x="770.0" y="106" text-anchor="middle">Внешние каналы</text>
+<line x1="990.0" x2="990.0" y1="118" y2="604" stroke="#9aaec2" stroke-dasharray="5 5"/>
+<rect x="891.0" y="83" width="198" height="35" rx="8" fill="#e9f1fa" stroke="#9aaec2"/>
+<text class="node" x="990.0" y="106" text-anchor="middle">API квитанций</text>
+<line x1="1210.0" x2="1210.0" y1="118" y2="604" stroke="#9aaec2" stroke-dasharray="5 5"/>
+<rect x="1111.0" y="83" width="198" height="35" rx="8" fill="#e9f1fa" stroke="#9aaec2"/>
+<text class="node" x="1210.0" y="106" text-anchor="middle">Приложение банка</text>
+<line x1="110.0" x2="330.0" y1="162" y2="162" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="220.0" y="156" text-anchor="middle">1. Из Kafka: сохранить уведомление и due_at</text>
+<line x1="330.0" x2="110.0" y1="201" y2="201" stroke="#40536b" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text class="edge" x="220.0" y="195" text-anchor="middle">2. Commit → подтвердить Kafka offset</text>
+<line x1="550.0" x2="330.0" y1="240" y2="240" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="440.0" y="234" text-anchor="middle">3. Захватить push-задачу и записать attempt_id</text>
+<line x1="550.0" x2="770.0" y1="279" y2="279" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="660.0" y="273" text-anchor="middle">4. Отправить push по разрешённому контакту</text>
+<line x1="770.0" x2="550.0" y1="318" y2="318" stroke="#40536b" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text class="edge" x="660.0" y="312" text-anchor="middle">5. Push принят, подтверждение задержалось</text>
+<line x1="550.0" x2="330.0" y1="357" y2="357" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="440.0" y="351" text-anchor="middle">6. Через 3 с: UNKNOWN, запланировать SMS</text>
+<line x1="550.0" x2="330.0" y1="396" y2="396" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="440.0" y="390" text-anchor="middle">7. Проверить ACK и разрешения, выдать SMS</text>
+<line x1="550.0" x2="770.0" y1="435" y2="435" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="660.0" y="429" text-anchor="middle">8. SMS с новым attempt_id</text>
+<line x1="770.0" x2="990.0" y1="474" y2="474" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="880.0" y="468" text-anchor="middle">9. Положительный DLR</text>
+<line x1="990.0" x2="330.0" y1="513" y2="513" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="660.0" y="507" text-anchor="middle">10. DELIVERED, отменить невыданные попытки</text>
+<line x1="1210.0" x2="990.0" y1="552" y2="552" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="1100.0" y="546" text-anchor="middle">11. Поздний push ACK</text>
+<line x1="990.0" x2="330.0" y1="591" y2="591" stroke="#40536b" marker-end="url(#arrow)"/>
+<text class="edge" x="660.0" y="585" text-anchor="middle">12. Записать подтверждённый внешний дубль</text>
+</svg>

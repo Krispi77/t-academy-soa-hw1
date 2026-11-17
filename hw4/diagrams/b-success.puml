@@ -1,0 +1,24 @@
+@startuml
+hide footbox
+autonumber
+title Б · Основной сценарий
+participant "Приём и relay" as I
+participant "API и PostgreSQL" as D
+participant "Temporal Workflow" as T
+participant "Activity / адаптеры" as A
+participant "Внешние каналы" as P
+participant "Приложение банка" as App
+I -> D: Принять событие и зафиксировать старт
+D --> I: Commit → подтвердить Kafka offset
+I -> T: Старт Workflow по notification_id
+T -> A: Запланировать Activity для push
+A -> D: Проверить маршрут, записать attempt_id
+A -> P: Отправить push
+P --> A: Сервис принял push
+A --> T: Ожидать ACK до 3 с
+App -> D: Клиентский ACK
+I -> D: Прочитать сохранённый receipt_id
+I -> T: Сигнал ACK с receipt_id
+T -> A: Зафиксировать переход DELIVERED
+A -> D: Обновить историю, закрыть новые попытки
+@enduml

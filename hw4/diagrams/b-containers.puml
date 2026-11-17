@@ -1,0 +1,36 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam rectangleBackgroundColor<<Container>> #E9F1FA
+skinparam databaseBackgroundColor #E0F3EE
+skinparam rectangleBackgroundColor<<External>> #F2F4F7
+title Вариант Б · Kafka и Temporal
+rectangle "Банковские сервисы\n[External Software System: Transactional outbox]\nФиксируют операции" as Bank <<External>>
+rectangle "Приложение банка\n[External Software System: iOS / Android]\nИстория и push ACK" as App <<External>>
+rectangle "Профиль клиента\n[External Software System: Внутренний API]\nКаналы и настройки" as Prefs <<External>>
+rectangle "Провайдеры\n[External Software System: APNs / FCM, SMS, email]\nВыдают квитанции" as Provider <<External>>
+rectangle "Notification Platform [Software System]" {
+rectangle "Критичный брокер\n[Container: Apache Kafka]\nПринимает события" as Kafka <<Container>>
+rectangle "Приём событий\n[Container: Go / Kafka consumer]\nФиксирует приём" as Ingest <<Container>>
+rectangle "API истории и квитанций\n[Container: Go / HTTPS]\nСтатусы, ACK и DLR" as Receipt <<Container>>
+database "Данные платформы\n[Container: Data Store: PostgreSQL]\nЖурнал, попытки, inbox" as DB
+rectangle "Движок Workflow\n[Container: Temporal Server]\nИстория, таймеры, задачи" as Temporal <<Container>>
+database "Хранилище Workflow\n[Container: Data Store: PostgreSQL]\nДолговечное выполнение" as WorkflowDB
+rectangle "Relay\n[Container: Go / Temporal SDK]\nСтарт и сигналы Workflow" as Relay <<Container>>
+rectangle "Исполнители\n[Container: Go / Temporal Workers]\nWorkflow и Activity" as Worker <<Container>>
+}
+Bank --> Kafka : событие · Kafka
+Kafka --> Ingest : чтение · Kafka
+App --> Receipt : ACK · HTTPS
+Provider --> Receipt : callback · HTTPS
+Ingest --> DB : SQL
+Receipt --> DB : запись inbox · SQL
+App --> Receipt : читает историю · HTTPS
+Temporal --> WorkflowDB : SQL
+Relay --> DB : читает inbox · SQL
+Relay --> Temporal : gRPC
+Worker --> Temporal : Task Queue · gRPC
+Worker --> DB : реестр попыток · SQL
+Worker --> Prefs : настройки · HTTPS
+Worker --> Provider : отправка · HTTPS
+@enduml

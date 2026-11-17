@@ -1,0 +1,33 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam rectangleBackgroundColor<<Container>> #E9F1FA
+skinparam databaseBackgroundColor #E0F3EE
+skinparam rectangleBackgroundColor<<External>> #F2F4F7
+title Вариант А · Kafka и PostgreSQL
+rectangle "Банковские сервисы\n[External Software System: Transactional outbox]\nФиксируют операции" as Bank <<External>>
+rectangle "Приложение банка\n[External Software System: iOS / Android]\nИстория и push ACK" as App <<External>>
+rectangle "Профиль клиента\n[External Software System: Внутренний API]\nКаналы и настройки" as Prefs <<External>>
+rectangle "Провайдеры\n[External Software System: APNs / FCM, SMS, email]\nВыдают квитанции" as Provider <<External>>
+rectangle "Notification Platform [Software System]" {
+rectangle "Критичный брокер\n[Container: Apache Kafka]\nПринимает события" as Kafka <<Container>>
+rectangle "Приём событий\n[Container: Go / Kafka consumer]\nФиксирует приём" as Ingest <<Container>>
+rectangle "API квитанций\n[Container: Go / HTTPS]\nПроверяет ACK и DLR" as Receipt <<Container>>
+database "Состояние доставки\n[Container: Data Store: PostgreSQL]\nИстория, попытки, таймеры" as DB
+rectangle "Оркестратор\n[Container: Go / workers]\nПланирует failover" as Worker <<Container>>
+rectangle "Адаптеры каналов\n[Container: Go / HTTPS]\nВызывают провайдеров" as Adapter <<Container>>
+rectangle "API истории\n[Container: Go / HTTPS]\nЧитает статусы для банка" as API <<Container>>
+}
+Bank --> Kafka : событие · Kafka
+Kafka --> Ingest : чтение · Kafka
+App --> Receipt : ACK · HTTPS
+Provider --> Receipt : callback · HTTPS
+Ingest --> DB : SQL
+Receipt --> DB : фиксирует ACK · SQL
+App --> API : история · HTTPS
+API --> DB : читает историю · SQL
+Worker --> DB : захват · SQL
+Worker --> Adapter : RPC
+Worker --> Prefs : настройки · HTTPS
+Adapter --> Provider : отправка · HTTPS
+@enduml

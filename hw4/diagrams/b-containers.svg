@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 762" width="1200" height="762" role="img" aria-labelledby="title desc">
+<title id="title">Вариант Б · Kafka и Temporal</title><desc id="desc">C4 Container · Durable Workflow и отдельный реестр внешних попыток</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#40536b"/></marker></defs>
+<style>text{font-family:system-ui,-apple-system,Arial,sans-serif;fill:#14243c}.title{font-weight:750;font-size:25px}.sub{font-size:14px;fill:#50627b}.node{font-weight:700;font-size:14px}.tech{font-size:12px;fill:#305576}.edge{font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.boundary{font-size:13px;font-weight:700;letter-spacing:1px;fill:#315380}.legend{font-size:13px;fill:#46566a}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="28" y="39">Вариант Б · Kafka и Temporal</text>
+<text class="sub" x="28" y="64">C4 Container · Durable Workflow и отдельный реестр внешних попыток</text>
+<rect x="29" y="205" width="1142" height="377" rx="14" fill="#f5f8fc" stroke="#8ba6c5" stroke-dasharray="7 4"/>
+<text class="boundary" x="48" y="229" text-anchor="start">NOTIFICATION PLATFORM</text>
+<polyline points="167,178 167,253" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="167" y="196" text-anchor="middle">событие · Kafka</text>
+<polyline points="167,332 167,447" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="167" y="390" text-anchor="middle">чтение · Kafka</text>
+<polyline points="531,178 531,253" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="531" y="197" text-anchor="middle">ACK · HTTPS</text>
+<polyline points="1165,665 1186,665 1186,244 573,244 573,253" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="887" y="245" text-anchor="middle">callback · HTTPS</text>
+<polyline points="275,485 425,485" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="350" y="478" text-anchor="middle">SQL</text>
+<polyline points="531,332 531,447" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="531" y="370" text-anchor="middle">запись inbox · SQL</text>
+<polyline points="425,139 365,139 365,310 425,310" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="364" y="193" text-anchor="middle">читает историю · HTTPS</text>
+<polyline points="930,290 950,290" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="940" y="278" text-anchor="middle">SQL</text>
+<polyline points="715,493 640,493" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="677" y="482" text-anchor="middle">читает inbox · SQL</text>
+<polyline points="768,447 768,332" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="768" y="409" text-anchor="middle">gRPC</text>
+<polyline points="980,447 980,383 852,383 852,332" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="921" y="376" text-anchor="middle">Task Queue · gRPC</text>
+<polyline points="988,526 988,553 599,553 599,526" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="771" y="548" text-anchor="middle">реестр попыток · SQL</text>
+<polyline points="1140,447 1173,447 1173,138 1165,138" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="1088" y="208" text-anchor="middle">настройки · HTTPS</text>
+<polyline points="1056,526 1056,626" fill="none" stroke="#40536b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text class="edge" x="1056" y="608" text-anchor="middle">отправка · HTTPS</text>
+<rect x="60" y="99" width="215" height="79" rx="9" fill="#f2f4f7" stroke="#90a5bf"/>
+<text class="node" x="167.5" y="121" text-anchor="middle">Банковские сервисы</text>
+<text class="tech" x="167.5" y="141" text-anchor="middle">Transactional outbox</text>
+<text class="sub" x="167.5" y="161" text-anchor="middle">Фиксируют операции</text>
+<rect x="425" y="99" width="215" height="79" rx="9" fill="#f2f4f7" stroke="#90a5bf"/>
+<text class="node" x="532.5" y="121" text-anchor="middle">Приложение банка</text>
+<text class="tech" x="532.5" y="141" text-anchor="middle">iOS / Android</text>
+<text class="sub" x="532.5" y="161" text-anchor="middle">История и push ACK</text>
+<rect x="950" y="99" width="215" height="79" rx="9" fill="#f2f4f7" stroke="#90a5bf"/>
+<text class="node" x="1057.5" y="121" text-anchor="middle">Профиль клиента</text>
+<text class="tech" x="1057.5" y="141" text-anchor="middle">Внутренний API</text>
+<text class="sub" x="1057.5" y="161" text-anchor="middle">Каналы и настройки</text>
+<rect x="60" y="253" width="215" height="79" rx="9" fill="#e9f1fa" stroke="#90a5bf"/>
+<text class="node" x="167.5" y="275" text-anchor="middle">Критичный брокер</text>
+<text class="tech" x="167.5" y="295" text-anchor="middle">Apache Kafka</text>
+<text class="sub" x="167.5" y="315" text-anchor="middle">Принимает события</text>
+<rect x="60" y="447" width="215" height="79" rx="9" fill="#e9f1fa" stroke="#90a5bf"/>
+<text class="node" x="167.5" y="469" text-anchor="middle">Приём событий</text>
+<text class="tech" x="167.5" y="489" text-anchor="middle">Go / Kafka consumer</text>
+<text class="sub" x="167.5" y="509" text-anchor="middle">Фиксирует приём</text>
+<rect x="425" y="253" width="215" height="79" rx="9" fill="#e9f1fa" stroke="#90a5bf"/>
+<text class="node" x="532.5" y="275" text-anchor="middle">API истории и квитанций</text>
+<text class="tech" x="532.5" y="295" text-anchor="middle">Go / HTTPS</text>
+<text class="sub" x="532.5" y="315" text-anchor="middle">Статусы, ACK и DLR</text>
+<rect x="950" y="626" width="215" height="79" rx="9" fill="#f2f4f7" stroke="#90a5bf"/>
+<text class="node" x="1057.5" y="648" text-anchor="middle">Провайдеры</text>
+<text class="tech" x="1057.5" y="668" text-anchor="middle">APNs / FCM, SMS, email</text>
+<text class="sub" x="1057.5" y="688" text-anchor="middle">Выдают квитанции</text>
+<rect x="425" y="447" width="215" height="79" rx="9" fill="#e0f3ee" stroke="#90a5bf"/>
+<text class="node" x="532.5" y="469" text-anchor="middle">Данные платформы</text>
+<text class="tech" x="532.5" y="489" text-anchor="middle">PostgreSQL</text>
+<text class="sub" x="532.5" y="509" text-anchor="middle">Журнал, попытки, inbox</text>
+<rect x="715" y="253" width="215" height="79" rx="9" fill="#e9f1fa" stroke="#90a5bf"/>
+<text class="node" x="822.5" y="275" text-anchor="middle">Движок Workflow</text>
+<text class="tech" x="822.5" y="295" text-anchor="middle">Temporal Server</text>
+<text class="sub" x="822.5" y="315" text-anchor="middle">История, таймеры, задачи</text>
+<rect x="950" y="253" width="215" height="79" rx="9" fill="#e0f3ee" stroke="#90a5bf"/>
+<text class="node" x="1057.5" y="275" text-anchor="middle">Хранилище Workflow</text>
+<text class="tech" x="1057.5" y="295" text-anchor="middle">PostgreSQL</text>
+<text class="sub" x="1057.5" y="315" text-anchor="middle">Долговечное выполнение</text>
+<rect x="715" y="447" width="215" height="79" rx="9" fill="#e9f1fa" stroke="#90a5bf"/>
+<text class="node" x="822.5" y="469" text-anchor="middle">Relay</text>
+<text class="tech" x="822.5" y="489" text-anchor="middle">Go / Temporal SDK</text>
+<text class="sub" x="822.5" y="509" text-anchor="middle">Старт и сигналы Workflow</text>
+<rect x="950" y="447" width="215" height="79" rx="9" fill="#e9f1fa" stroke="#90a5bf"/>
+<text class="node" x="1057.5" y="469" text-anchor="middle">Исполнители</text>
+<text class="tech" x="1057.5" y="489" text-anchor="middle">Go / Temporal Workers</text>
+<text class="sub" x="1057.5" y="509" text-anchor="middle">Workflow и Activity</text>
+<text class="legend" x="29" y="741" text-anchor="start">Синий — приложение или брокер     ·     Зелёный — хранилище     ·     Серый — внешняя система</text>
+</svg>

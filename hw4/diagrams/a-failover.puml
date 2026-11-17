@@ -1,0 +1,23 @@
+@startuml
+hide footbox
+autonumber
+title А · Failover
+participant "Источник и приём" as I
+participant "PostgreSQL" as D
+participant "Оркестратор и адаптеры" as W
+participant "Внешние каналы" as P
+participant "API квитанций" as R
+participant "Приложение банка" as App
+I -> D: Из Kafka: сохранить уведомление и due_at
+D --> I: Commit → подтвердить Kafka offset
+W -> D: Захватить push-задачу и записать attempt_id
+W -> P: Отправить push по разрешённому контакту
+P --> W: Push принят, подтверждение задержалось
+W -> D: Через 3 с: UNKNOWN, запланировать SMS
+W -> D: Проверить ACK и разрешения, выдать SMS
+W -> P: SMS с новым attempt_id
+P -> R: Положительный DLR
+R -> D: DELIVERED, отменить невыданные попытки
+App -> R: Поздний push ACK
+R -> D: Записать подтверждённый внешний дубль
+@enduml
